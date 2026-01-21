@@ -13,11 +13,6 @@ from trader import execute_trade
 from utils import setup_logging, send_telegram_alert
 from position_manager import manage_positions
 
-# Optionnel : Test MongoDB (décommentez si vous utilisez database.py)
-# from database import client as mongo_client
-
-# main.py - Updated hours to 6-17
-# ... (imports same)
 
 if __name__ == "__main__":
     setup_logging()
@@ -27,7 +22,18 @@ if __name__ == "__main__":
     if not connect_to_mt5():
         logging.critical("Échec connexion MT5 – Arrêt du bot")
         exit()
+        
+    # Check weekend
+    current_day = datetime.now(timezone.utc).weekday()
+    if current_day in [5, 6]:  # Samedi (5) ou Dimanche (6)
+        logging.info("Marché fermé le weekend → Arrêt automatique du bot.")
+        send_telegram_alert("📉 Marché fermé le weekend. Bot arrêté.")
+        exit()
 
+    if not connect_to_mt5():
+        logging.critical("Échec connexion MT5 – Arrêt du bot")
+        exit()
+        
     try:
         while True:
             manage_positions()
@@ -36,14 +42,14 @@ if __name__ == "__main__":
             signal_info = generate_signal(current_time)
             if signal_info:
                 if isinstance(signal_info, tuple):
-                    signal, sl, tp = signal_info
-                    execute_trade(signal, sl, tp)  # Pass SL/TP to trader
+                    signal, sl, tp, analysis = signal_info  # Ajout analysis
+                    execute_trade(signal, sl, tp)
+                    logging.info(f"Analyse détaillée: {analysis}")
+                    send_telegram_alert(f"Analyse: {analysis}")
                 else:
                     execute_trade(signal_info)
-
-            positions = mt5.positions_get(symbol=SYMBOL)
-            sleep_time = 30 if positions and len(positions) > 0 else 60
-            time.sleep(sleep_time)
+            
+            time.sleep(30)  # Vérification toutes les 30 secondes
 
     except KeyboardInterrupt:
         logging.info("=== DECONNEXION ===\n")

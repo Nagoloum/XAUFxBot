@@ -1,7 +1,7 @@
 # trader.py - Adapted to take SL/TP from signal, lot dynamic on risk
 import MetaTrader5 as mt5
 import logging
-from config import SYMBOL, DEVIATION, MAGIC_NUMBER, RISK_PERCENT
+from config import SYMBOL, DEVIATION, MAGIC_NUMBER, RISK_PERCENT, MAX_RISK
 from utils import send_telegram_alert
 
 def calculate_lot_size(sl_distance_points, account_balance):
@@ -14,6 +14,14 @@ def calculate_lot_size(sl_distance_points, account_balance):
 
 def execute_trade(signal, sl=None, tp=None):
     if not mt5.symbol_select(SYMBOL, True):
+        return
+    
+    # Calcul total risk
+    positions = mt5.positions_get(symbol=SYMBOL)
+    total_risk = sum(abs(p.price_open - p.sl) * p.volume for p in positions) if positions else 0
+    new_risk = abs(price - sl) * lot_size
+    if (total_risk + new_risk) / account_info.balance > MAX_RISK:
+        logging.info("Max risk exceed → Skip")
         return
 
     tick = mt5.symbol_info_tick(SYMBOL)

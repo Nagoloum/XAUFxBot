@@ -9,7 +9,7 @@ from config import (
     SYMBOL, TIMEFRAME, TIMEFRAME_M15, ATR_PERIOD, BIAS_THRESHOLD,
     NEWSAPI_KEY, ALPHA_VANTAGE_KEY, FRED_API_KEY, FMP_API_KEY,
     HIGH_IMPACT_PAUSE_MINUTES, RANGE_THRESHOLD, FVG_THRESHOLD, VOLATILITY_MIN, RR_RATIO,
-    MIN_RR, MIN_CONFIRMATIONS
+    MIN_RR, MIN_CONFIRMATIONS, MAX_POSITIONS 
 )
 from bs4 import BeautifulSoup # pyright: ignore[reportMissingImports]
 
@@ -23,6 +23,13 @@ def calculate_atr(df, period):
     low_close = abs(df['low'] - df['close'].shift())
     tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)
     return tr.rolling(window=period).mean()
+
+def calculate_rsi(df, period=14):
+    delta = df['close'].diff()
+    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+    rs = gain / loss
+    return 100 - (100 / (1 + rs))
 
 # ========================
 # Analyse Fondamentale Automatisée
@@ -130,12 +137,24 @@ def get_oil_score():
 def get_seasonality_score(current_month):
     return 1 if current_month in [12, 1, 2] else -1 if current_month in [6, 7, 8] else 0  # Poids 1
 
+def get_investing_sentiment():
+    url = "https://www.investing.com/commodities/gold"
+    try:
+        response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
+        soup = BeautifulSoup(response.text, 'html.parser')
+        sentiment_span = soup.find('span', {'data-test': 'sentiment-value'})  # Selector approximatif, ajustez si besoin
+        value = float(sentiment_span.text.strip('%')) if sentiment_span else 50
+        return 2 if value > 70 else -2 if value < 30 else 0
+    except:
+        return 0
+    
 def get_fundamental_bias(current_time):
     """Bias combiné avec scores pondérés"""
     scores = 0.0  # Utiliser float pour éviter problèmes d'addition
 
-    scores += get_news_bias()                  # Géopolitique inclus
-    scores += get_inflation_score()
+    scores += get_news_bias() 
+    scores += get_inflation_score() * 1.2
+    scores += get_investing_sentiment()
     scores += get_usd_dxy_score()
     scores += get_gdp_score()
     scores += get_geopolitical_vix_score()
@@ -144,14 +163,14 @@ def get_fundamental_bias(current_time):
     scores += get_oil_score()
     scores += get_seasonality_score(current_time.month)  # Seul endroit où on utilise current_time pour l'instant
 
-    logging.info(f"Score fondamental total : {scores:.2f}")
-
+    analysis = f"Score fondamental: {scores:.2f} (Détails: News {get_news_bias()}, Inflation {get_inflation_score()}, Sentiment Investing {get_investing_sentiment()}, etc.)"
+    logging.info(analysis)
     if scores > BIAS_THRESHOLD:
-        return 'bullish'
+        return 'bullish', analysis
     elif scores < -BIAS_THRESHOLD:
-        return 'bearish'
+        return 'bearish', analysis
     else:
-        return 'neutral'  # Plus jamais 'pause' ici → géré séparément si besoin
+        return 'neutral', analysis
     
 # ========================
 # New: Supply/Demand Detection Functions
@@ -170,7 +189,6 @@ def detect_accumulation(df: pd.DataFrame, atr: float, lookback: int = 30, thresh
     if len(df) < lookback:
         return False
 
-    from config import RANGE_THRESHOLD
     multiplier = threshold_multiplier if threshold_multiplier is not None else RANGE_THRESHOLD
 
     recent_high = df['high'].iloc[-lookback:]
@@ -189,6 +207,20 @@ def detect_accumulation(df: pd.DataFrame, atr: float, lookback: int = 30, thresh
             return True
 
     return False
+
+def calculate_macd(df, fast=12, slow=26, signal=9):
+    ema_fast = df['close'].ewm(span=fast, adjust=False).mean()
+    ema_slow = df['close'].ewm(span=slow, adjust=False).mean()
+    macd = ema_fast - ema_slow
+    macd_signal = macd.ewm(span=signal, adjust=False).mean()
+    return macd.iloc[-1], macd_signal.iloc[-1]
+
+def calculate_stochastic(df, k_period=14, d_period=3):
+    low_min = df['low'].rolling(window=k_period).min()
+    high_max = df['high'].rolling(window=k_period).max()
+    k = 100 * ((df['close'] - low_min) / (high_max - low_min))
+    d = k.rolling(window=d_period).mean()
+    return k.iloc[-1], d.iloc[-1]
 
 def find_pivot_candle(df, direction):
     """Find last pivot candle in accumulation"""
@@ -321,6 +353,18 @@ def get_confirmations(df, atr, direction):
     if bos:
         conf_count += 1
         details.append("BOS")
+        
+    # MACD
+    macd, macd_signal = calculate_macd(df)
+    if (direction == 'demand' and macd > macd_signal > 0) or (direction == 'supply' and macd < macd_signal < 0):
+        conf_count += 1
+        details.append('MACD crossover')
+
+    # Stochastic
+    stoch_k, stoch_d = calculate_stochastic(df)
+    if (direction == 'demand' and stoch_k > stoch_d and stoch_k < 80) or (direction == 'supply' and stoch_k < stoch_d and stoch_k > 20):
+        conf_count += 1
+        details.append('Stochastic')
 
     # Bonus volume croissant en phase d'accumulation
     recent_vol = df['tick_volume'].tail(10)
@@ -336,17 +380,28 @@ def generate_signal(current_time):
         logging.info(f"Hors session active ({current_hour_utc}h UTC) → Skip")
         return None
 
+    rsi = calculate_rsi(df).iloc[-1]
+    if direction == 'demand' and rsi > 70:
+        logging.info("RSI surachat (>70) → Skip Buy")
+        return None
+    elif direction == 'supply' and rsi < 30:
+        logging.info("RSI survente (<30) → Skip Sell")
+        return None
+
     if not mt5.symbol_select(SYMBOL, True):
         return None
 
     tick = mt5.symbol_info_tick(SYMBOL)
-    if tick is None:
+    if tick is None: 
+        return None
+    
+    positions = mt5.positions_get(symbol=SYMBOL)
+    current_positions = len(positions) if positions else 0
+    if current_positions >= MAX_POSITIONS:
+        logging.info("3 Positions déjà ouvertes → Pas de nouvelle entrée")
         return None
 
-    positions = mt5.positions_get(symbol=SYMBOL)
-    if positions and len(positions) > 0:
-        logging.info("Position déjà ouverte → Pas de nouvelle entrée")
-        return None
+    bias, fund_analysis = get_fundamental_bias(current_time)
 
     # Données H1
     timeframe_mt5 = getattr(mt5, f"TIMEFRAME_{TIMEFRAME}")
@@ -416,10 +471,39 @@ def generate_signal(current_time):
     logging.info(f"Signal validé: {signal} | RR: {rr:.2f} | Confirmations: {conf_count} ({conf_details})")
     return signal, sl, tp
 
+    # Tolérance zone
+    if not (zone_low - (atr * 0.2) <= current_price <= zone_high + (atr * 0.2)):
+        return None
+
+    conf_count, conf_details = get_confirmations(df, atr, direction)
+    tech_analysis = f"Tech: Confirmations {conf_count} ({', '.join(conf_details)}), ATR {atr:.2f}, MACD {macd:.2f}/{macd_signal:.2f}, Stoch {stoch_k:.2f}/{stoch_d:.2f}"
+
+    if conf_count < MIN_CONFIRMATIONS:
+        return None
+
+    # Pyramiding check
+    if positions:
+        current_dir = "BUY" if positions[0].type == mt5.ORDER_TYPE_BUY else "SELL"
+        if signal != current_dir:
+            return None  # Opposé → Skip, manage fermera
+
+    # Mean reversion light si neutral et low vol
+    if bias == 'neutral' and atr < avg_atr * 0.5:
+        signal = "BUY" if current_price < zone_low else "SELL"  # Contre-trend
+        tech_analysis += " (Mean reversion activé)"
+
+    full_analysis = f"{fund_analysis} | {tech_analysis}"
+    return signal, sl, tp, full_analysis
+
 def is_reversal_signal(df, position_type):
     bos, bos_dir = check_bos(df)
     if position_type == mt5.ORDER_TYPE_BUY and bos and bos_dir == 'bearish':
         return True
     if position_type == mt5.ORDER_TYPE_SELL and bos and bos_dir == 'bullish':
+        return True
+    macd, macd_signal = calculate_macd(df)
+    stoch_k, _ = calculate_stochastic(df)
+    if (position_type == mt5.ORDER_TYPE_BUY and (macd < macd_signal or stoch_k > 80)) or \
+       (position_type == mt5.ORDER_TYPE_SELL and (macd > macd_signal or stoch_k < 20)):
         return True
     return False

@@ -206,6 +206,15 @@
         "documentation": {}
     },
     {
+        "label": "config",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "config",
+        "description": "config",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
         "label": "SYMBOL",
         "importPath": "config",
         "description": "config",
@@ -550,6 +559,14 @@
         "documentation": {}
     },
     {
+        "label": "MAX_POSITIONS",
+        "importPath": "config",
+        "description": "config",
+        "isExtraImport": true,
+        "detail": "config",
+        "documentation": {}
+    },
+    {
         "label": "SYMBOL",
         "importPath": "config",
         "description": "config",
@@ -575,6 +592,14 @@
     },
     {
         "label": "RISK_PERCENT",
+        "importPath": "config",
+        "description": "config",
+        "isExtraImport": true,
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "MAX_RISK",
         "importPath": "config",
         "description": "config",
         "isExtraImport": true,
@@ -976,7 +1001,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "SYMBOL = \"XAUUSD\"\nTIMEFRAME = \"H1\"  # Main timeframe for zones\nTIMEFRAME_M15 = \"M30\"  # For refining zones\nVOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR",
+        "peekOfCode": "SYMBOL = \"XAUUSD\"\nTIMEFRAME = \"H1\"  # Main timeframe for zones\nTIMEFRAME_M15 = \"M30\"  # For refining zones\nVOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR",
         "detail": "config",
         "documentation": {}
     },
@@ -985,7 +1010,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "TIMEFRAME = \"H1\"  # Main timeframe for zones\nTIMEFRAME_M15 = \"M30\"  # For refining zones\nVOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry",
+        "peekOfCode": "TIMEFRAME = \"H1\"  # Main timeframe for zones\nTIMEFRAME_M15 = \"M30\"  # For refining zones\nVOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry",
         "detail": "config",
         "documentation": {}
     },
@@ -994,7 +1019,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "TIMEFRAME_M15 = \"M30\"  # For refining zones\nVOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)",
+        "peekOfCode": "TIMEFRAME_M15 = \"M30\"  # For refining zones\nVOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)",
         "detail": "config",
         "documentation": {}
     },
@@ -1003,7 +1028,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "VOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection",
+        "peekOfCode": "VOLUME = 0.01  # Lot de base, ajusté dynamiquement\n# Params stratégie - Removed EMA/RSI, added S/D params\nATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection",
         "detail": "config",
         "documentation": {}
     },
@@ -1012,7 +1037,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "ATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org",
+        "peekOfCode": "ATR_PERIOD = 14  # For management and volatility check\nRISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once",
         "detail": "config",
         "documentation": {}
     },
@@ -1021,7 +1046,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "RISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage",
+        "peekOfCode": "RISK_PERCENT = 0.01  # 1% du solde par trade\nRR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account",
         "detail": "config",
         "documentation": {}
     },
@@ -1030,7 +1055,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "RR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED",
+        "peekOfCode": "RR_RATIO = 2  # Risk:Reward initial 1:2\nMIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys",
         "detail": "config",
         "documentation": {}
     },
@@ -1039,7 +1064,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "MIN_RR = 1.2  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP",
+        "peekOfCode": "MIN_RR = 1.5  # Minimum RR to take trade\nTRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org",
         "detail": "config",
         "documentation": {}
     },
@@ -1048,7 +1073,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "TRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias",
+        "peekOfCode": "TRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR\nMIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage",
         "detail": "config",
         "documentation": {}
     },
@@ -1057,7 +1082,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "MIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish",
+        "peekOfCode": "MIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry\nRANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED",
         "detail": "config",
         "documentation": {}
     },
@@ -1066,7 +1091,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "RANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish\nDEVIATION = 20",
+        "peekOfCode": "RANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)\nFVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP",
         "detail": "config",
         "documentation": {}
     },
@@ -1075,7 +1100,7 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "FVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish\nDEVIATION = 20\nMAGIC_NUMBER = 123456",
+        "peekOfCode": "FVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection\nVOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias",
         "detail": "config",
         "documentation": {}
     },
@@ -1084,7 +1109,25 @@
         "kind": 5,
         "importPath": "config",
         "description": "config",
-        "peekOfCode": "VOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish\nDEVIATION = 20\nMAGIC_NUMBER = 123456\nHIGH_IMPACT_PAUSE_MINUTES = 30",
+        "peekOfCode": "VOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets\nMAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "MAX_POSITIONS",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "MAX_POSITIONS = 3  # Max open positions at once\nMAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish\nDEVIATION = 20",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "MAX_RISK",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "MAX_RISK = 0.03  # Max 3% total risk on account\n# API Keys\nNEWSAPI_KEY = os.getenv(\"NEWSAPI_KEY\", \"\")  # NewsAPI.org\nALPHA_VANTAGE_KEY = os.getenv(\"ALPHA_VANTAGE_KEY\", \"\")  # Alpha Vantage\nFRED_API_KEY = os.getenv(\"FRED_API_KEY\", \"\")  # FRED\nFMP_API_KEY = os.getenv(\"FMP_API_KEY\", \"\")  # FMP\n# Seuils pour bias\nBIAS_THRESHOLD = 3.0  # Sum scores >3 bullish, < -3 bearish\nDEVIATION = 20\nMAGIC_NUMBER = 123456",
         "detail": "config",
         "documentation": {}
     },
@@ -1318,7 +1361,16 @@
         "kind": 2,
         "importPath": "strategy",
         "description": "strategy",
-        "peekOfCode": "def calculate_atr(df, period):\n    high_low = df['high'] - df['low']\n    high_close = abs(df['high'] - df['close'].shift())\n    low_close = abs(df['low'] - df['close'].shift())\n    tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)\n    return tr.rolling(window=period).mean()\n# ========================\n# Analyse Fondamentale Automatisée\n# ========================\ndef get_news_bias():",
+        "peekOfCode": "def calculate_atr(df, period):\n    high_low = df['high'] - df['low']\n    high_close = abs(df['high'] - df['close'].shift())\n    low_close = abs(df['low'] - df['close'].shift())\n    tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)\n    return tr.rolling(window=period).mean()\ndef calculate_rsi(df, period=14):\n    delta = df['close'].diff()\n    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()\n    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()",
+        "detail": "strategy",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_rsi",
+        "kind": 2,
+        "importPath": "strategy",
+        "description": "strategy",
+        "peekOfCode": "def calculate_rsi(df, period=14):\n    delta = df['close'].diff()\n    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()\n    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()\n    rs = gain / loss\n    return 100 - (100 / (1 + rs))\n# ========================\n# Analyse Fondamentale Automatisée\n# ========================\ndef get_news_bias():",
         "detail": "strategy",
         "documentation": {}
     },
@@ -1399,7 +1451,16 @@
         "kind": 2,
         "importPath": "strategy",
         "description": "strategy",
-        "peekOfCode": "def get_seasonality_score(current_month):\n    return 1 if current_month in [12, 1, 2] else -1 if current_month in [6, 7, 8] else 0  # Poids 1\ndef get_fundamental_bias(current_time):\n    \"\"\"Bias combiné avec scores pondérés\"\"\"\n    scores = 0.0  # Utiliser float pour éviter problèmes d'addition\n    scores += get_news_bias()                  # Géopolitique inclus\n    scores += get_inflation_score()\n    scores += get_usd_dxy_score()\n    scores += get_gdp_score()\n    scores += get_geopolitical_vix_score()",
+        "peekOfCode": "def get_seasonality_score(current_month):\n    return 1 if current_month in [12, 1, 2] else -1 if current_month in [6, 7, 8] else 0  # Poids 1\ndef get_investing_sentiment():\n    url = \"https://www.investing.com/commodities/gold\"\n    try:\n        response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})\n        soup = BeautifulSoup(response.text, 'html.parser')\n        sentiment_span = soup.find('span', {'data-test': 'sentiment-value'})  # Selector approximatif, ajustez si besoin\n        value = float(sentiment_span.text.strip('%')) if sentiment_span else 50\n        return 2 if value > 70 else -2 if value < 30 else 0",
+        "detail": "strategy",
+        "documentation": {}
+    },
+    {
+        "label": "get_investing_sentiment",
+        "kind": 2,
+        "importPath": "strategy",
+        "description": "strategy",
+        "peekOfCode": "def get_investing_sentiment():\n    url = \"https://www.investing.com/commodities/gold\"\n    try:\n        response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})\n        soup = BeautifulSoup(response.text, 'html.parser')\n        sentiment_span = soup.find('span', {'data-test': 'sentiment-value'})  # Selector approximatif, ajustez si besoin\n        value = float(sentiment_span.text.strip('%')) if sentiment_span else 50\n        return 2 if value > 70 else -2 if value < 30 else 0\n    except:\n        return 0",
         "detail": "strategy",
         "documentation": {}
     },
@@ -1408,7 +1469,7 @@
         "kind": 2,
         "importPath": "strategy",
         "description": "strategy",
-        "peekOfCode": "def get_fundamental_bias(current_time):\n    \"\"\"Bias combiné avec scores pondérés\"\"\"\n    scores = 0.0  # Utiliser float pour éviter problèmes d'addition\n    scores += get_news_bias()                  # Géopolitique inclus\n    scores += get_inflation_score()\n    scores += get_usd_dxy_score()\n    scores += get_gdp_score()\n    scores += get_geopolitical_vix_score()\n    scores += get_supply_demand_score()\n    scores += get_cot_sentiment_score()",
+        "peekOfCode": "def get_fundamental_bias(current_time):\n    \"\"\"Bias combiné avec scores pondérés\"\"\"\n    scores = 0.0  # Utiliser float pour éviter problèmes d'addition\n    scores += get_news_bias() \n    scores += get_inflation_score() * 1.2\n    scores += get_investing_sentiment()\n    scores += get_usd_dxy_score()\n    scores += get_gdp_score()\n    scores += get_geopolitical_vix_score()\n    scores += get_supply_demand_score()",
         "detail": "strategy",
         "documentation": {}
     },
@@ -1426,7 +1487,25 @@
         "kind": 2,
         "importPath": "strategy",
         "description": "strategy",
-        "peekOfCode": "def detect_accumulation(df: pd.DataFrame, atr: float, lookback: int = 30, threshold_multiplier: float = None) -> bool:\n    \"\"\"\n    Détecte une phase d'accumulation/consolidation de manière robuste.\n    \"\"\"\n    if len(df) < lookback:\n        return False\n    from config import RANGE_THRESHOLD\n    multiplier = threshold_multiplier if threshold_multiplier is not None else RANGE_THRESHOLD\n    recent_high = df['high'].iloc[-lookback:]\n    recent_low = df['low'].iloc[-lookback:]",
+        "peekOfCode": "def detect_accumulation(df: pd.DataFrame, atr: float, lookback: int = 30, threshold_multiplier: float = None) -> bool:\n    \"\"\"\n    Détecte une phase d'accumulation/consolidation de manière robuste.\n    \"\"\"\n    if len(df) < lookback:\n        return False\n    multiplier = threshold_multiplier if threshold_multiplier is not None else RANGE_THRESHOLD\n    recent_high = df['high'].iloc[-lookback:]\n    recent_low = df['low'].iloc[-lookback:]\n    # 1. Critère principal : amplitude du range faible",
+        "detail": "strategy",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_macd",
+        "kind": 2,
+        "importPath": "strategy",
+        "description": "strategy",
+        "peekOfCode": "def calculate_macd(df, fast=12, slow=26, signal=9):\n    ema_fast = df['close'].ewm(span=fast, adjust=False).mean()\n    ema_slow = df['close'].ewm(span=slow, adjust=False).mean()\n    macd = ema_fast - ema_slow\n    macd_signal = macd.ewm(span=signal, adjust=False).mean()\n    return macd.iloc[-1], macd_signal.iloc[-1]\ndef calculate_stochastic(df, k_period=14, d_period=3):\n    low_min = df['low'].rolling(window=k_period).min()\n    high_max = df['high'].rolling(window=k_period).max()\n    k = 100 * ((df['close'] - low_min) / (high_max - low_min))",
+        "detail": "strategy",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_stochastic",
+        "kind": 2,
+        "importPath": "strategy",
+        "description": "strategy",
+        "peekOfCode": "def calculate_stochastic(df, k_period=14, d_period=3):\n    low_min = df['low'].rolling(window=k_period).min()\n    high_max = df['high'].rolling(window=k_period).max()\n    k = 100 * ((df['close'] - low_min) / (high_max - low_min))\n    d = k.rolling(window=d_period).mean()\n    return k.iloc[-1], d.iloc[-1]\ndef find_pivot_candle(df, direction):\n    \"\"\"Find last pivot candle in accumulation\"\"\"\n    if direction == 'demand':\n        pivot_idx = df['low'].iloc[-20:].idxmin()  # Lowest low in recent range",
         "detail": "strategy",
         "documentation": {}
     },
@@ -1507,7 +1586,7 @@
         "kind": 2,
         "importPath": "strategy",
         "description": "strategy",
-        "peekOfCode": "def generate_signal(current_time):\n    current_hour_utc = current_time.hour\n    if not (6 <= current_hour_utc <= 17):\n        logging.info(f\"Hors session active ({current_hour_utc}h UTC) → Skip\")\n        return None\n    if not mt5.symbol_select(SYMBOL, True):\n        return None\n    tick = mt5.symbol_info_tick(SYMBOL)\n    if tick is None:\n        return None",
+        "peekOfCode": "def generate_signal(current_time):\n    current_hour_utc = current_time.hour\n    if not (6 <= current_hour_utc <= 17):\n        logging.info(f\"Hors session active ({current_hour_utc}h UTC) → Skip\")\n        return None\n    rsi = calculate_rsi(df).iloc[-1]\n    if direction == 'demand' and rsi > 70:\n        logging.info(\"RSI surachat (>70) → Skip Buy\")\n        return None\n    elif direction == 'supply' and rsi < 30:",
         "detail": "strategy",
         "documentation": {}
     },
@@ -1516,7 +1595,7 @@
         "kind": 2,
         "importPath": "strategy",
         "description": "strategy",
-        "peekOfCode": "def is_reversal_signal(df, position_type):\n    bos, bos_dir = check_bos(df)\n    if position_type == mt5.ORDER_TYPE_BUY and bos and bos_dir == 'bearish':\n        return True\n    if position_type == mt5.ORDER_TYPE_SELL and bos and bos_dir == 'bullish':\n        return True\n    return False",
+        "peekOfCode": "def is_reversal_signal(df, position_type):\n    bos, bos_dir = check_bos(df)\n    if position_type == mt5.ORDER_TYPE_BUY and bos and bos_dir == 'bearish':\n        return True\n    if position_type == mt5.ORDER_TYPE_SELL and bos and bos_dir == 'bullish':\n        return True\n    macd, macd_signal = calculate_macd(df)\n    stoch_k, _ = calculate_stochastic(df)\n    if (position_type == mt5.ORDER_TYPE_BUY and (macd < macd_signal or stoch_k > 80)) or \\\n       (position_type == mt5.ORDER_TYPE_SELL and (macd > macd_signal or stoch_k < 20)):",
         "detail": "strategy",
         "documentation": {}
     },
@@ -1534,7 +1613,7 @@
         "kind": 2,
         "importPath": "trader",
         "description": "trader",
-        "peekOfCode": "def execute_trade(signal, sl=None, tp=None):\n    if not mt5.symbol_select(SYMBOL, True):\n        return\n    tick = mt5.symbol_info_tick(SYMBOL)\n    if tick is None:\n        return\n    price = tick.ask if signal == \"BUY\" else tick.bid\n    order_type = mt5.ORDER_TYPE_BUY if signal == \"BUY\" else mt5.ORDER_TYPE_SELL\n    # Use provided SL/TP\n    if sl is None or tp is None:",
+        "peekOfCode": "def execute_trade(signal, sl=None, tp=None):\n    if not mt5.symbol_select(SYMBOL, True):\n        return\n    # Calcul total risk\n    positions = mt5.positions_get(symbol=SYMBOL)\n    total_risk = sum(abs(p.price_open - p.sl) * p.volume for p in positions) if positions else 0\n    new_risk = abs(price - sl) * lot_size\n    if (total_risk + new_risk) / account_info.balance > MAX_RISK:\n        logging.info(\"Max risk exceed → Skip\")\n        return",
         "detail": "trader",
         "documentation": {}
     },

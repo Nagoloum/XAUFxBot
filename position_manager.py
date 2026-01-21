@@ -23,6 +23,19 @@ def manage_positions():
         logging.warning("Pas assez de données pour gestion positions")
         return
 
+    reversal_detected = False
+    for pos in positions:
+        if is_reversal_signal(df, pos.type):
+            reversal_detected = True
+            break
+
+    if reversal_detected:
+        logging.info("Reversal → Close all")
+        for pos in positions:
+            close_position(pos)
+        send_telegram_alert("⚠️ Reversal détecté - Toutes positions fermées")
+        return
+    
     df = pd.DataFrame(rates)
     atr = calculate_atr(df, ATR_PERIOD).iloc[-1]
 

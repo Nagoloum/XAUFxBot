@@ -1,4 +1,5 @@
 # config.py
+import config
 from dotenv import load_dotenv # pyright: ignore[reportMissingImports]
 import os
 
@@ -19,13 +20,16 @@ VOLUME = 0.01  # Lot de base, ajusté dynamiquement
 ATR_PERIOD = 14  # For management and volatility check
 RISK_PERCENT = 0.01  # 1% du solde par trade
 RR_RATIO = 2  # Risk:Reward initial 1:2
-MIN_RR = 1.2  # Minimum RR to take trade
+MIN_RR = 1.5  # Minimum RR to take trade
 TRAILING_MULTIPLIER = 1.2  # Trailing = 1x ATR quand profit > 1x ATR
 MIN_CONFIRMATIONS = 2  # At least 2 confirmations for entry
-RANGE_THRESHOLD = 1.5  # ATR multiplier for detecting accumulation range (flat)
-FVG_THRESHOLD = 0.3  # ATR multiplier for FVG detection
+RANGE_THRESHOLD = 2.0  # ATR multiplier for detecting accumulation range (flat)
+FVG_THRESHOLD = 0.5  # ATR multiplier for FVG detection
 VOLATILITY_MIN = 0.4  # Min ATR ratio to avoid flat markets
+MAX_POSITIONS = 3  # Max open positions at once
+MAX_RISK = 0.03  # Max 3% total risk on account
 
+# API Keys
 NEWSAPI_KEY = os.getenv("NEWSAPI_KEY", "")  # NewsAPI.org
 ALPHA_VANTAGE_KEY = os.getenv("ALPHA_VANTAGE_KEY", "")  # Alpha Vantage
 FRED_API_KEY = os.getenv("FRED_API_KEY", "")  # FRED
